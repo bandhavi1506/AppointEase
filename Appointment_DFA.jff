@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<structure>
+  <type>fa</type>
+  <automaton>
+    <state id="0" name="q0"><x>100.0</x><y>250.0</y><initial/></state>
+    <state id="1" name="q1"><x>260.0</x><y>250.0</y></state>
+    <state id="2" name="q2"><x>420.0</x><y>250.0</y></state>
+    <state id="3" name="q3"><x>590.0</x><y>250.0</y><final/></state>
+    <state id="4" name="q4"><x>590.0</x><y>410.0</y></state>
+    <state id="5" name="q5"><x>790.0</x><y>160.0</y><final/></state>
+    <state id="6" name="q6"><x>790.0</x><y>330.0</y><final/></state>
+    <state id="7" name="qd"><x>420.0</x><y>500.0</y></state>
+    <transition><from>0</from><to>1</to><read>B</read></transition>
+    <transition><from>1</from><to>2</to><read>I</read></transition>
+    <transition><from>2</from><to>3</to><read>K</read></transition>
+    <transition><from>3</from><to>4</to><read>R</read></transition>
+    <transition><from>4</from><to>3</to><read>U</read></transition>
+    <transition><from>3</from><to>5</to><read>X</read></transition>
+    <transition><from>3</from><to>6</to><read>F</read></transition>
+    <transition><from>0</from><to>1</to><read>B</read></transition>
+    <transition><from>0</from><to>7</to><read>I</read></transition>
+    <transition><from>0</from><to>7</to><read>K</read></transition>
+    <transition><from>0</from><to>7</to><read>R</read></transition>
+    <transition><from>0</from><to>7</to><read>U</read></transition>
+    <transition><from>0</from><to>7</to><read>X</read></transition>
+    <transition><from>0</from><to>7</to><read>F</read></transition>
+    <transition><from>1</from><to>7</to><read>B</read></transition>
+    <transition><from>1</from><to>2</to><read>I</read></transition>
+    <transition><from>1</from><to>7</to><read>K</read></transition>
+    <transition><from>1</from><to>7</to><read>R</read></transition>
+    <transition><from>1</from><to>7</to><read>U</read></transition>
+    <transition><from>1</from><to>7</to><read>X</read></transition>
+    <transition><from>1</from><to>7</to><read>F</read></transition>
+    <transition><from>2</from><to>7</to><read>B</read></transition>
+    <transition><from>2</from><to>7</to><read>I</read></transition>
+    <transition><from>2</from><to>3</to><read>K</read></transition>
+    <transition><from>2</from><to>7</to><read>R</read></transition>
+    <transition><from>2</from><to>7</to><read>U</read></transition>
+    <transition><from>2</from><to>7</to><read>X</read></transition>
+    <transition><from>2</from><to>7</to><read>F</read></transition>
+    <transition><from>3</from><to>7</to><read>B</read></transition>
+    <transition><from>3</from><to>7</to><read>I</read></transition>
+    <transition><from>3</from><to>7</to><read>K</read></transition>
+    <transition><from>3</from><to>4</to><read>R</read></transition>
+    <transition><from>3</from><to>7</to><read>U</read></transition>
+    <transition><from>3</from><to>5</to><read>X</read></transition>
+    <transition><from>3</from><to>6</to><read>F</read></transition>
+    <transition><from>4</from><to>7</to><read>B</read></transition>
+    <transition><from>4</from><to>7</to><read>I</read></transition>
+    <transition><from>4</from><to>7</to><read>K</read></transition>
+    <transition><from>4</from><to>7</to><read>R</read></transition>
+    <transition><from>4</from><to>3</to><read>U</read></transition>
+    <transition><from>4</from><to>7</to><read>X</read></transition>
+    <transition><from>4</from><to>7</to><read>F</read></transition>
+    <transition><from>5</from><to>7</to><read>B</read></transition>
+    <transition><from>5</from><to>7</to><read>I</read></transition>
+    <transition><from>5</from><to>7</to><read>K</read></transition>
+    <transition><from>5</from><to>7</to><read>R</read></transition>
+    <transition><from>5</from><to>7</to><read>U</read></transition>
+    <transition><from>5</from><to>7</to><read>X</read></transition>
+    <transition><from>5</from><to>7</to><read>F</read></transition>
+    <transition><from>6</from><to>7</to><read>B</read></transition>
+    <transition><from>6</from><to>7</to><read>I</read></transition>
+    <transition><from>6</from><to>7</to><read>K</read></transition>
+    <transition><from>6</from><to>7</to><read>R</read></transition>
+    <transition><from>6</from><to>7</to><read>U</read></transition>
+    <transition><from>6</from><to>7</to><read>X</read></transition>
+    <transition><from>6</from><to>7</to><read>F</read></transition>
+    <transition><from>7</from><to>7</to><read>B</read></transition>
+    <transition><from>7</from><to>7</to><read>I</read></transition>
+    <transition><from>7</from><to>7</to><read>K</read></transition>
+    <transition><from>7</from><to>7</to><read>R</read></transition>
+    <transition><from>7</from><to>7</to><read>U</read></transition>
+    <transition><from>7</from><to>7</to><read>X</read></transition>
+    <transition><from>7</from><to>7</to><read>F</read></transition>
+  </automaton>
+</structure>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AppointEase | DFA Appointment Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="logo">A</span><span>AppointEase<small>Appointment manager powered by DFA</small></span></a>
+    <span class="online"><i></i> DFA engine active</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div><p class="eyebrow">APPOINTMENT MANAGEMENT</p><h1>Make time for what matters.</h1>
+        <p>Book, reschedule and manage appointments with every operation validated by a Deterministic Finite Automaton.</p></div>
+      <div class="hero-note"><strong>Automata validation</strong><span>Only valid appointment-state transitions are permitted.</span></div>
+    </section>
+
+    <section class="stats">
+      <article><span>Total appointments</span><b id="total">0</b><small>All records</small></article>
+      <article><span>Confirmed</span><b id="confirmed">0</b><small>Active bookings</small></article>
+      <article><span>Cancelled</span><b id="cancelled">0</b><small>Cancelled records</small></article>
+    </section>
+
+    <section class="columns">
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">NEW APPOINTMENT</p><h2>Book a slot</h2></div><span class="tag">B → I → K</span></div>
+        <form id="bookingForm">
+          <label for="name">Full name</label><input id="name" required maxlength="60" placeholder="Enter your name">
+          <label for="phone">Phone number</label><input id="phone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit phone number">
+          <label for="service">Appointment type</label>
+          <select id="service" required><option value="">Select a service</option><option>General Consultation</option><option>Dental Consultation</option><option>Eye Check-up</option><option>Career Counselling</option><option>Other Consultation</option></select>
+          <div class="form-row">
+            <div><label for="date">Date</label><input id="date" type="date" required></div>
+            <div><label for="time">Time</label><select id="time" required><option value="">Select time</option><option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option></select></div>
+          </div>
+          <button class="primary" type="submit">Confirm appointment <span>→</span></button>
+          <p class="hint">The DFA validates: Book slot (B) → Input details (I) → Confirm (K).</p>
+        </form>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">LIVE AUTOMATA</p><h2>DFA execution monitor</h2></div><span class="live">LIVE</span></div>
+        <div class="statebox"><span>Current state</span><strong id="state">q0 — Initial</strong><p id="stateInfo">Waiting for an appointment operation.</p></div>
+        <div class="trace-head"><b>Latest transition trace</b><span id="traceCount">0 steps</span></div>
+        <div id="trace" class="trace"><p class="muted">Your DFA transitions will appear here.</p></div>
+        <div class="legend">
+          <div><b>B</b> Book slot</div><div><b>I</b> Input details</div><div><b>K</b> Confirm</div>
+          <div><b>R</b> Reschedule</div><div><b>U</b> Update slot</div><div><b>X</b> Cancel</div><div><b>F</b> Complete</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel records">
+      <div class="panel-head"><div><p class="eyebrow">SCHEDULE</p><h2>Appointment records</h2></div><span class="tag" id="recordCount">0 records</span></div>
+      <div id="appointments"><div class="empty"><strong>No appointments yet</strong><p>Create your first appointment using the form above.</p></div></div>
+    </section>
+
+    <section class="panel simulator">
+      <div class="panel-head"><div><p class="eyebrow">AUTOMATA TESTING</p><h2>Test an input string</h2></div><span class="tag">Σ = {B,I,K,R,U,X,F}</span></div>
+      <p class="hint">Enter an operation sequence. The same DFA transition table used by the website will process it.</p>
+      <div class="sim-row"><input id="testString" placeholder="Example: BIKRUK" aria-label="DFA input string"><button id="testButton" class="dark">Run DFA</button></div>
+      <div id="testResult" class="result" aria-live="polite">Waiting for an input string.</div>
+      <div class="examples"><span>Try:</span><button data-seq="BIK">BIK</button><button data-seq="BIKRUK">BIKRUK</button><button data-seq="BIKX">BIKX</button><button data-seq="BIKF">BIKF</button><button data-seq="BK">BK (invalid)</button></div>
+    </section>
+    <footer>AppointEase · Academic DFA demonstration · Data is stored in this browser</footer>
+  </main>
+
+  <dialog id="rescheduleDialog">
+    <form id="rescheduleForm">
+      <div class="dialog-head"><div><p class="eyebrow">RESCHEDULE</p><h2>Choose a new slot</h2></div><button type="button" id="closeDialog" class="close">×</button></div>
+      <input type="hidden" id="rescheduleId">
+      <label for="newDate">New date</label><input id="newDate" type="date" required>
+      <label for="newTime">New time</label><select id="newTime" required><option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option></select>
+      <button class="primary" type="submit">Save new slot →</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
